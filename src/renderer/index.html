@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+  <title>ServerKeys</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon">SK</div>
+          <div class="brand-text">
+            <h1>ServerKeys</h1>
+            <p>Müşteri Sunucu Yöneticisi</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-toolbar">
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+          <input id="customerSearch" type="text" placeholder="Müşteri ara..." />
+        </div>
+        <button id="addCustomerBtn" class="btn btn-primary btn-sm" title="Yeni müşteri ekle">
+          <span>+</span>
+          <span>Müşteri</span>
+        </button>
+      </div>
+
+      <div id="customerList" class="customer-list">
+        <div class="empty-state-small">Yükleniyor...</div>
+      </div>
+
+      <div class="sidebar-footer">
+        <span id="customerCount">0 müşteri</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div id="emptyMain" class="empty-main">
+        <div class="empty-icon">🗄️</div>
+        <h2>Müşteri seçin veya yeni ekleyin</h2>
+        <p>Sol panelden bir müşteri seçerek sunucu bilgilerini görüntüleyebilirsiniz.</p>
+        <button id="emptyAddCustomer" class="btn btn-primary">+ Yeni Müşteri Ekle</button>
+      </div>
+
+      <div id="customerView" class="customer-view hidden">
+        <header class="main-header">
+          <div class="customer-info">
+            <div class="customer-avatar" id="customerAvatar">?</div>
+            <div>
+              <h2 id="customerName">-</h2>
+              <p id="customerMeta" class="muted">-</p>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button id="editCustomerBtn" class="btn btn-ghost">Düzenle</button>
+            <button id="deleteCustomerBtn" class="btn btn-danger-ghost">Sil</button>
+          </div>
+        </header>
+
+        <section class="info-grid" id="customerInfoGrid"></section>
+
+        <div class="section-header">
+          <div>
+            <h3>Sunucular</h3>
+            <p class="muted" id="serverCountText">0 sunucu</p>
+          </div>
+          <button id="addServerBtn" class="btn btn-primary btn-sm">+ Sunucu Ekle</button>
+        </div>
+
+        <div id="serverList" class="server-list"></div>
+      </div>
+    </main>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">Başlık</h3>
+        <button class="modal-close" id="modalClose">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="modalCancel">İptal</button>
+        <button class="btn btn-primary" id="modalSave">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
